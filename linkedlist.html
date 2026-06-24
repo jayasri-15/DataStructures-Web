@@ -1,0 +1,49 @@
+let list=[];
+
+function displayList()
+{
+    let output="";
+
+    for(let i=0;i<list.length;i++)
+    {
+        output += list[i] + " → ";
+    }
+
+    output += "NULL";
+
+    document.getElementById("list").innerHTML=output;
+}
+
+function insertBeginning()
+{
+    let value=document.getElementById("value").value;
+
+    if(value!=="")
+    {
+        list.unshift(value);
+
+        displayList();
+    }
+}
+
+function insertEnd()
+{
+    let value=document.getElementById("value").value;
+
+    if(value!=="")
+    {
+        list.push(value);
+
+        displayList();
+    }
+}
+
+function deleteEnd()
+{
+    if(list.length>0)
+    {
+        list.pop();
+
+        displayList();
+    }
+}
